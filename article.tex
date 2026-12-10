@@ -2,6 +2,7 @@
 % Заполните блоки ниже и скомпилируйте: xelatex article.tex
 
 \documentclass{misisarticle}
+\usepackage{url}
 
 % --- Классификационные коды (оставьте пустым {}, если не требуются) ---
 \grnti{28.23.15}
@@ -40,7 +41,11 @@
 	
 	В U-Net~\cite{ronneberger2015} связи между уровнями энкодера и декодера передают пространственные признаки, необходимые для восстановления маски. В U-Net++~\cite{zhou2018} эти связи организованы во вложенные пути с дополнительными свёрточными блоками. SegFormer~\cite{xie2021} объединяет признаки нескольких масштабов, полученные трансформерным энкодером, с помощью декодера на основе многослойного перцептрона. HRNet~\cite{wang2020} поддерживает параллельные представления разных разрешений и обменивается признаками между ветвями.
 	
-	Для сегментации дефектов на SEM-снимках Lee и Kim~\cite{lee2024} исследовали обучение с псевдомасками. Hasić и соавторы~\cite{hasic2025} представили набор SEM-снимков с экспертной разметкой. В настоящей работе оцениваются пиксельные маски, а у одного из вариантов HRNet-W18 дополнительно обучается классификация наличия дефекта на снимке.
+	Для сегментации дефектов на SEM-снимках Lee и Kim~\cite{lee2024} исследовали обучение с псевдомасками. Hasić и соавторы~\cite{hasic2025} представили набор SEM-снимков с экспертной разметкой.
+	
+	Korovin и соавторы~\cite{korovin2026} предложили метрику на основе топологических идей для выявления потенциальных дефектов в литографии. Для других задач визуального контроля Ерещенко~\cite{ereshchenko2023} исследовал распознавание производственных дефектов на стальных поверхностях, а Васильева и соавторы~\cite{vasilieva2025} сравнили нейросетевые архитектуры для сегментации дорожных трещин.
+	
+	В настоящей работе оцениваются пиксельные маски, а у одного из вариантов HRNet-W18 дополнительно обучается классификация наличия дефекта на снимке.
 	
 	\section{Постановка задачи}
 	
@@ -295,7 +300,7 @@
 	
 	Минимальное время инференса среди моделей, оценённых на внешней тестовой выборке, показала U-Net ($6{,}33$~мс). Для SegFormer с MiT-B0 и примерно $3{,}71$~млн параметров ориентир вычислительного объёма составляет $8{,}4$~млрд FLOPs при входе $512\times512$, а время по журналам запусков на Carinthia-S --- около $8{,}7$~мс.
 	
-	\begin{thebibliography}{9}
+	\begin{thebibliography}{99}
 		\bibitem{ronneberger2015} Ronneberger O., Fischer P., Brox T. U-Net: Convolutional Networks for Biomedical Image Segmentation. \textit{Medical Image Computing and Computer-Assisted Intervention --- MICCAI 2015}, 2015, vol.~9351, pp.~234--241. DOI: 10.1007/978-3-319-24574-4\_28.
 		
 		\bibitem{zhou2018} Zhou Z., Siddiquee M.~M.~R., Tajbakhsh N., Liang J. UNet++: A Nested U-Net Architecture for Medical Image Segmentation. \textit{Deep Learning in Medical Image Analysis and Multimodal Learning for Clinical Decision Support}, 2018, vol.~11045, pp.~3--11. DOI: 10.1007/978-3-030-00889-5\_1.
@@ -308,11 +313,15 @@
 		
 		\bibitem{hasic2025} Hasić V., Kofler C., Krivić S. Towards Explaining SEM Defect Image Classification. \textit{ECAI 2025. Frontiers in Artificial Intelligence and Applications}, 2025, vol.~413, pp.~5463--5470. DOI: 10.3233/FAIA251487.
 		
+		\bibitem{korovin2026} Korovin A.~N., Vasilyev A.~I., Budennyy S., Fedorov I. Topology-Inspired Metric for Detecting Potential Defects in Lithography. \textit{Expert Systems with Applications}, 2026. DOI: 10.1016/j.eswa.2026.132161. URL: \url{https://www.researchgate.net/publication/403073876_Topology-Inspired_Metric_for_Detecting_Potential_Defects_in_Lithography}.
+		
+		\bibitem{ereshchenko2023} Ерещенко А.~Г. Исследование распознавания производственных дефектов на стальных поверхностях при помощи компьютерного зрения // \textit{Искусственный интеллект в промышленных, коммерческих, медицинских и финансовых приложениях: сборник статей научно-технического семинара студентов кафедры «Инженерная кибернетика»}, Москва, 30 декабря 2023~г. М.: НИТУ «МИСИС», 2023. С.~139--144. EDN YHZIMT. URL: \url{https://elibrary.ru/item.asp?id=65641253&pff=1}.
+		
+		\bibitem{vasilieva2025} Васильева А.~О., Ширеторова И.~А., Гримм М. Сравнение моделей сегментации дорожных трещин на основе современных нейросетевых архитектур // \textit{Искусственный интеллект в промышленных, коммерческих, медицинских и финансовых приложениях: сборник статей научно-технического семинара студентов кафедры «Инженерная кибернетика»}, Москва, 30 мая 2025~г. М.: НИТУ «МИСИС», 2025. С.~43--49. EDN VOSUFX. URL: \url{https://elibrary.ru/item.asp?id=82759423&pff=1}.
+		
 		\bibitem{yu_image_dataset} Yu J. \textit{Image-dataset}. GitHub. URL: https://github.com/Jinkyu-Yu/Image-dataset.
 	\end{thebibliography}
 	
 \end{document}
-
-
 
 
